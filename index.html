@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<meta name="description" content="مشروع مدى التعليمي · أطلس توزيع الكتب العالمي من أبها إلى 49 دولة" />
+<meta name="theme-color" content="#006C35" />
+<meta property="og:title" content="مشروع مدى التعليمي — أطلس التوزيع العالمي" />
+<meta property="og:description" content="3,960 كتاباً · 396 شحنة · 49 دولة · من أبها إلى العالم" />
+<title>مشروع مدى التعليمي · Mada Educational Project</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    /* Saudi flag palette */
+    --saudi-green: #006C35;
+    --saudi-green-deep: #00532A;
+    --saudi-green-soft: #1A8A4E;
+    --saudi-green-pale: #E8F3EC;
+    --saudi-green-mist: #F4FAF6;
+    --saudi-gold:  #C9A961;
+    --saudi-gold-soft: #E5D4A1;
+
+    /* Neutrals */
+    --ink:        #0E1A14;
+    --ink-soft:   #2C3E33;
+    --ink-mute:   #5C6B62;
+    --ink-faint:  #9AA89F;
+    --line:       #D9E4DC;
+    --line-soft:  #ECF1ED;
+    --paper:      #FFFFFF;
+    --paper-warm: #FBFCFB;
+
+    /* Tier colors derived from green family + complementary */
+    --tier-1: #006C35;  /* deep saudi green — flagship */
+    --tier-2: #1A8A4E;  /* lighter green */
+    --tier-3: #C9A961;  /* gold accent */
+    --tier-4: #9AA89F;  /* muted */
+  }
+
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Tajawal', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .num { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.02em; }
+  .display { font-family: 'Amiri', 'Tajawal', serif; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 32px 24px 64px; }
+
+  /* ============ HEADER ============ */
+  .brand-bar {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand-logo {
+    width: 44px; height: 44px;
+    background: var(--saudi-green);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 6px;
+    font-weight: 900;
+    font-size: 22px;
+    font-family: 'Amiri', serif;
+    letter-spacing: -0.02em;
+    box-shadow: 0 2px 8px rgba(0,108,53,0.18);
+  }
+  .brand-text { line-height: 1.15; }
+  .brand-name-ar {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .brand-name-en {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ink-mute);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .brand-meta {
+    margin-right: auto;
+    text-align: left;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ink-mute);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+  .brand-meta .accent { color: var(--saudi-green); font-weight: 700; }
+
+  /* ============ HERO TITLE ============ */
+  .hero {
+    margin: 32px 0 36px;
+    position: relative;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--saudi-green);
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 2px;
+    background: var(--saudi-green);
+  }
+  .hero-title {
+    font-size: clamp(32px, 5.2vw, 60px);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+  .hero-title .highlight {
+    color: var(--saudi-green);
+    position: relative;
+    white-space: nowrap;
+  }
+  .hero-subtitle {
+    font-size: clamp(16px, 2.2vw, 22px);
+    font-weight: 500;
+    color: var(--ink-mute);
+    letter-spacing: 0.005em;
+    margin: 0;
+    font-family: 'Tajawal', sans-serif;
+  }
+  .hero-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 28px;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line);
+  }
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .hero-meta-item .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--saudi-green);
+  }
+  .hero-meta-item .label {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 10.5px;
+  }
+
+  /* ============ STATS ============ */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 36px;
+    background: var(--paper);
+  }
+  .stat {
+    padding: 28px 24px;
+    border-left: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .stat:first-child { border-left: none; }
+  .stat::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 100%; height: 3px;
+    background: var(--saudi-green);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+  .stat.in-view::before { transform: scaleX(1); }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 10px;
+  }
+  .stat-label-ar {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin-top: 6px;
+  }
+  .stat-value {
+    font-size: clamp(40px, 5.5vw, 64px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    text-align: right;
+  }
+  .stat-spark {
+    margin-top: 18px;
+    height: 2px;
+    background: var(--line-soft);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+  .stat-spark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--saudi-green);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 1.4s cubic-bezier(0.4,0,0.2,1) 0.3s;
+  }
+  .stat.in-view .stat-spark::after { transform: scaleX(1); }
+  .stat-icon {
+    position: absolute;
+    top: 24px; left: 24px;
+    color: var(--saudi-green);
+    opacity: 0.8;
+  }
+
+  /* ============ MAP ============ */
+  .map-section {
+    margin-bottom: 36px;
+  }
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .section-title-en {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .map-frame {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px;
+    overflow: hidden;
+  }
+  .map-frame::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      var(--saudi-green) 30%,
+      var(--saudi-green) 70%,
+      transparent 100%);
+    opacity: 0.7;
+  }
+  #world-map {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: var(--paper-warm);
+    border-radius: 6px;
+  }
+  .map-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    color: var(--ink-mute);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* Map elements */
+  .country-path {
+    fill: var(--line-soft);
+    stroke: #FFFFFF;
+    stroke-width: 0.4;
+    transition: fill 0.2s;
+  }
+  .country-path.has-shipment {
+    fill: var(--saudi-green-pale);
+  }
+  .country-path.tier-1 { fill: #B8DCC4; }
+  .country-path.tier-2 { fill: #CCE6D5; }
+  .country-path.tier-3 { fill: #DEEDE3; }
+  .country-path.tier-4 { fill: #EBF3EE; }
+  .country-path.active {
+    fill: var(--saudi-green) !important;
+  }
+
+  .arc {
+    fill: none;
+    stroke-linecap: round;
+    pointer-events: none;
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+    animation: drawArc 1.6s cubic-bezier(0.4,0,0.2,1) forwards;
+  }
+  @keyframes drawArc { to { stroke-dashoffset: 0; } }
+
+  .bubble {
+    cursor: pointer;
+    transition: transform 0.2s;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+  .bubble:hover { transform: scale(1.15); }
+
+  .bubble-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    fill: var(--ink-soft);
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .bubble-label .num {
+    fill: var(--saudi-green);
+    font-weight: 700;
+  }
+
+  /* Origin marker — Abha */
+  .origin-pulse {
+    fill: none;
+    stroke: var(--saudi-green);
+    stroke-width: 1.5;
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: pulseRing 2.2s cubic-bezier(0.4,0,0.2,1) infinite;
+  }
+  .origin-pulse:nth-child(2) { animation-delay: 0.55s; }
+  .origin-pulse:nth-child(3) { animation-delay: 1.1s; }
+  @keyframes pulseRing {
+    0%   { r: 4; opacity: 0.85; }
+    100% { r: 36; opacity: 0; }
+  }
+
+  /* Map legend */
+  .map-legend {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    background: rgba(255,255,255,0.96);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 12px rgba(14,26,20,0.06);
+    direction: ltr;
+    z-index: 5;
+  }
+  .legend-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .legend-bubbles {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .legend-bubble {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .legend-bubble svg circle {
+    fill: var(--saudi-green);
+    fill-opacity: 0.55;
+    stroke: var(--saudi-green);
+    stroke-width: 1;
+  }
+  .legend-bubble span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--ink-mute);
+  }
+  .legend-origin {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 10px;
+    color: var(--ink-soft);
+  }
+  .legend-origin .o-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--saudi-green);
+    position: relative;
+  }
+  .legend-origin .o-dot::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border: 1px solid var(--saudi-green);
+    border-radius: 50%;
+    opacity: 0.4;
+  }
+
+  /* Tooltip */
+  .tooltip {
+    position: absolute;
+    background: white;
+    border: 1px solid var(--saudi-green);
+    border-radius: 8px;
+    padding: 14px 16px;
+    min-width: 200px;
+    box-shadow: 0 8px 24px rgba(0,108,53,0.15), 0 0 0 1px rgba(0,108,53,0.08);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    z-index: 50;
+    direction: ltr;
+  }
+  .tooltip.visible { opacity: 1; }
+  .tooltip-flag-row {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .tooltip-flag { font-size: 22px; }
+  .tooltip-name { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+  .tooltip-name-ar {
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin-top: 2px;
+    direction: rtl;
+    text-align: right;
+    font-family: 'Tajawal', sans-serif;
+  }
+  .tooltip-value {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--saudi-green);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .tooltip-sub {
+    font-size: 10.5px;
+    color: var(--ink-mute);
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .tooltip-meta {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--ink-mute);
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .tooltip-meta .v { color: var(--ink); font-weight: 700; }
+
+  /* ============ TWO COLUMN BELOW MAP ============ */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 36px;
+  }
+  @media (max-width: 880px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+    .stat { border-left: none; border-top: 1px solid var(--line); }
+    .stat:first-child { border-top: none; }
+  }
+
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .panel-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .panel-title { font-size: 17px; font-weight: 800; color: var(--ink); margin: 0; letter-spacing: -0.01em; }
+  .panel-title-en {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* Ranked list */
+  .ranked-list { direction: ltr; }
+  .ranked-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 6px;
+    border-radius: 6px;
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  .ranked-row:hover { background: var(--saudi-green-mist); }
+  .ranked-row.active { background: var(--saudi-green-pale); }
+  .ranked-rank {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-mute);
+    font-weight: 700;
+    width: 24px;
+  }
+  .ranked-flag { font-size: 16px; }
+  .ranked-body { flex: 1; min-width: 0; }
+  .ranked-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ranked-bar-track {
+    height: 3px;
+    background: var(--line-soft);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .ranked-bar-fill {
+    height: 100%;
+    background: var(--saudi-green);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.8s cubic-bezier(0.4,0,0.2,1);
+  }
+  .ranked-row.in-view .ranked-bar-fill { transform: scaleX(1); }
+  .ranked-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--saudi-green);
+    width: 36px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .ranked-row.tier-3 .ranked-bar-fill { background: var(--saudi-gold); }
+  .ranked-row.tier-3 .ranked-value { color: var(--saudi-gold); }
+  .ranked-row.tier-4 .ranked-bar-fill { background: var(--ink-faint); }
+  .ranked-row.tier-4 .ranked-value { color: var(--ink-mute); }
+
+  /* Tiers panel */
+  .tier-stack {
+    display: flex;
+    height: 36px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    direction: ltr;
+  }
+  .tier-stack-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
+  }
+  .panel.in-view .tier-stack-seg { transform: scaleX(1); }
+  .tier-stack-seg:nth-child(1) { background: var(--tier-1); transition-delay: 0.1s; }
+  .tier-stack-seg:nth-child(2) { background: var(--tier-2); transition-delay: 0.2s; }
+  .tier-stack-seg:nth-child(3) { background: var(--saudi-gold); color: var(--ink); transition-delay: 0.3s; }
+  .tier-stack-seg:nth-child(4) { background: var(--ink-faint); transition-delay: 0.4s; }
+
+  .tier-rows { display: flex; flex-direction: column; gap: 10px; direction: ltr; }
+  .tier-row {
+    display: grid;
+    grid-template-columns: 14px 60px 1fr 32px 50px;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .tier-row .tier-swatch {
+    width: 12px; height: 12px;
+    border-radius: 3px;
+  }
+  .tier-row .tier-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .tier-row .tier-range { color: var(--ink-mute); font-size: 11.5px; }
+  .tier-row .tier-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: right;
+  }
+  .tier-row .tier-ship {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-mute);
+    text-align: right;
+  }
+
+  .insight-box {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: var(--saudi-green-mist);
+    border-right: 3px solid var(--saudi-green);
+    border-radius: 4px;
+  }
+  .insight-text {
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .insight-text .pct {
+    color: var(--saudi-green);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .insight-en {
+    font-size: 10.5px;
+    color: var(--ink-mute);
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    direction: ltr;
+    text-align: left;
+    letter-spacing: 0.05em;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--ink-mute);
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+  .footer-brand .ksa-stripe {
+    width: 4px;
+    height: 16px;
+    background: var(--saudi-green);
+    border-radius: 1px;
+  }
+  .footer-meta {
+    font-size: 11px;
+    color: var(--ink-mute);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* Subtle reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-1 { transition-delay: 0.05s; }
+  .reveal-2 { transition-delay: 0.15s; }
+  .reveal-3 { transition-delay: 0.25s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .container { padding: 20px 16px 48px; }
+    .brand-meta { display: none; }
+    .map-legend { 
+      position: static; 
+      margin-top: 12px;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ═══ BRAND BAR ═══ -->
+  <div class="brand-bar">
+    <div class="brand-logo">م</div>
+    <div class="brand-text">
+      <div class="brand-name-ar">مشروع مدى التعليمي</div>
+      <div class="brand-name-en">Mada Educational Project</div>
+    </div>
+    <div class="brand-meta">
+      <div><span class="accent">●</span> تقرير التوزيع</div>
+      <div>April 2026 · أبريل ٢٠٢٦</div>
+    </div>
+  </div>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero reveal reveal-1">
+    <div class="hero-eyebrow">Global Distribution Atlas · أطلس التوزيع العالمي</div>
+    <h1 class="hero-title">من <span class="highlight">أبها</span> إلى العالم</h1>
+    <p class="hero-subtitle">From Abha to the World — A Global Map of Knowledge in Motion</p>
+
+    <div class="hero-meta-row">
+      <div class="hero-meta-item">
+        <span class="dot"></span>
+        <span class="label">Origin</span>
+        <span>أبها · المملكة العربية السعودية</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="dot"></span>
+        <span class="label">Period</span>
+        <span>أبريل 2026</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="dot"></span>
+        <span class="label">Reach</span>
+        <span>49 دولة · 6 قارات</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STATS ═══ -->
+  <section class="stats reveal reveal-2">
+    <div class="stat" data-stat>
+      <svg class="stat-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4z"/>
+        <path d="M4 16a4 4 0 0 1 4-4h10"/>
+      </svg>
+      <div class="stat-label">Books Distributed</div>
+      <div class="stat-value num" data-target="3960">0</div>
+      <div class="stat-label-ar">كتاباً موزَّعاً</div>
+      <div class="stat-spark"></div>
+    </div>
+    <div class="stat" data-stat>
+      <svg class="stat-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 7l9-4 9 4v10l-9 4-9-4V7z"/>
+        <path d="M3 7l9 4 9-4"/><path d="M12 11v10"/>
+      </svg>
+      <div class="stat-label">Shipments</div>
+      <div class="stat-value num" data-target="396">0</div>
+      <div class="stat-label-ar">طرداً مُرسلاً</div>
+      <div class="stat-spark"></div>
+    </div>
+    <div class="stat" data-stat>
+      <svg class="stat-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M3 12h18"/>
+        <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+      </svg>
+      <div class="stat-label">Countries Reached</div>
+      <div class="stat-value num" data-target="49">0</div>
+      <div class="stat-label-ar">دولة حول العالم</div>
+      <div class="stat-spark"></div>
+    </div>
+  </section>
+
+  <!-- ═══ MAP ═══ -->
+  <section class="map-section reveal reveal-3">
+    <div class="section-head">
+      <h2 class="section-title">شبكة التوزيع العالمية</h2>
+      <span class="section-title-en">Global Distribution Network</span>
+    </div>
+
+    <div class="map-frame">
+      <div id="map-container">
+        <div class="map-loading" id="map-loading">Loading map · جارِ تحميل الخريطة</div>
+        <svg id="world-map" viewBox="0 0 960 480" style="display:none;"></svg>
+      </div>
+
+      <div class="map-legend">
+        <div class="legend-title">Shipments per country</div>
+        <div class="legend-bubbles">
+          <div class="legend-bubble">
+            <svg width="10" height="10"><circle cx="5" cy="5" r="3"/></svg>
+            <span>1</span>
+          </div>
+          <div class="legend-bubble">
+            <svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>
+            <span>10</span>
+          </div>
+          <div class="legend-bubble">
+            <svg width="22" height="22"><circle cx="11" cy="11" r="9"/></svg>
+            <span>50</span>
+          </div>
+          <div class="legend-bubble">
+            <svg width="32" height="32"><circle cx="16" cy="16" r="14"/></svg>
+            <span>160</span>
+          </div>
+        </div>
+        <div class="legend-origin">
+          <span class="o-dot"></span>
+          <span>Origin · <strong style="color:var(--saudi-green)">Abha, KSA</strong></span>
+        </div>
+      </div>
+
+      <div class="tooltip" id="tooltip"></div>
+    </div>
+  </section>
+
+  <!-- ═══ BOTTOM TWO PANELS ═══ -->
+  <div class="grid-2">
+    <!-- TOP 15 -->
+    <div class="panel reveal" id="ranked-panel">
+      <div class="panel-head">
+        <h3 class="panel-title">أعلى 15 وجهة</h3>
+        <span class="panel-title-en">Top 15 Destinations</span>
+      </div>
+      <div class="ranked-list" id="ranked-list"></div>
+    </div>
+
+    <!-- TIERS -->
+    <div class="panel reveal" id="tiers-panel">
+      <div class="panel-head">
+        <h3 class="panel-title">توزيع الشرائح</h3>
+        <span class="panel-title-en">Tier Breakdown</span>
+      </div>
+
+      <div class="tier-stack" id="tier-stack"></div>
+      <div class="tier-rows" id="tier-rows"></div>
+
+      <div class="insight-box">
+        <div class="insight-text">
+          إسبانيا وحدها تمثّل <span class="pct">41%</span> من إجمالي الشحنات
+        </div>
+        <div class="insight-en">SPAIN ALONE = 41% OF ALL SHIPMENTS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-brand">
+      <span class="ksa-stripe"></span>
+      <span>Mada · مدى · Abha → 49 Countries</span>
+    </div>
+    <div class="footer-meta num">
+      3,960 books · 396 shipments · April 2026
+    </div>
+  </footer>
+
+</div>
+
+<!-- ═══ DATA & SCRIPT ═══ -->
+<script>
+const COUNTRIES = [
+  { iso: "ESP", iso2: "ES", name: "Spain", nameAr: "إسبانيا", flag: "🇪🇸", lng: -3.7, lat: 40.4, count: 162 },
+  { iso: "USA", iso2: "US", name: "United States", nameAr: "الولايات المتحدة", flag: "🇺🇸", lng: -98.5, lat: 39.8, count: 40 },
+  { iso: "CHL", iso2: "CL", name: "Chile", nameAr: "تشيلي", flag: "🇨🇱", lng: -71.5, lat: -35.7, count: 27 },
+  { iso: "ARG", iso2: "AR", name: "Argentina", nameAr: "الأرجنتين", flag: "🇦🇷", lng: -63.6, lat: -38.4, count: 26 },
+  { iso: "BRA", iso2: "BR", name: "Brazil", nameAr: "البرازيل", flag: "🇧🇷", lng: -51.9, lat: -14.2, count: 17 },
+  { iso: "FRA", iso2: "FR", name: "France", nameAr: "فرنسا", flag: "🇫🇷", lng: 2.2, lat: 46.2, count: 17 },
+  { iso: "DEU", iso2: "DE", name: "Germany", nameAr: "ألمانيا", flag: "🇩🇪", lng: 10.4, lat: 51.2, count: 12 },
+  { iso: "GTM", iso2: "GT", name: "Guatemala", nameAr: "غواتيمالا", flag: "🇬🇹", lng: -90.2, lat: 15.8, count: 9 },
+  { iso: "GBR", iso2: "GB", name: "United Kingdom", nameAr: "المملكة المتحدة", flag: "🇬🇧", lng: -3.4, lat: 55.4, count: 9 },
+  { iso: "CAN", iso2: "CA", name: "Canada", nameAr: "كندا", flag: "🇨🇦", lng: -106.3, lat: 56.1, count: 7 },
+  { iso: "ARE", iso2: "AE", name: "UAE", nameAr: "الإمارات", flag: "🇦🇪", lng: 53.8, lat: 23.4, count: 6 },
+  { iso: "SAU", iso2: "SA", name: "Saudi Arabia", nameAr: "السعودية", flag: "🇸🇦", lng: 45.0, lat: 23.9, count: 4 },
+  { iso: "NGA", iso2: "NG", name: "Nigeria", nameAr: "نيجيريا", flag: "🇳🇬", lng: 8.7, lat: 9.1, count: 4 },
+  { iso: "PAN", iso2: "PA", name: "Panama", nameAr: "بنما", flag: "🇵🇦", lng: -80.8, lat: 8.5, count: 3 },
+  { iso: "MAR", iso2: "MA", name: "Morocco", nameAr: "المغرب", flag: "🇲🇦", lng: -7.1, lat: 31.8, count: 3 },
+  { iso: "NLD", iso2: "NL", name: "Netherlands", nameAr: "هولندا", flag: "🇳🇱", lng: 5.3, lat: 52.1, count: 3 },
+  { iso: "DNK", iso2: "DK", name: "Denmark", nameAr: "الدنمارك", flag: "🇩🇰", lng: 9.5, lat: 56.3, count: 3 },
+  { iso: "ECU", iso2: "EC", name: "Ecuador", nameAr: "الإكوادور", flag: "🇪🇨", lng: -78.2, lat: -1.8, count: 3 },
+  { iso: "SLV", iso2: "SV", name: "El Salvador", nameAr: "السلفادور", flag: "🇸🇻", lng: -88.9, lat: 13.8, count: 3 },
+  { iso: "BEL", iso2: "BE", name: "Belgium", nameAr: "بلجيكا", flag: "🇧🇪", lng: 4.5, lat: 50.5, count: 3 },
+  { iso: "DOM", iso2: "DO", name: "Dominican Republic", nameAr: "جمهورية الدومينيكان", flag: "🇩🇴", lng: -70.2, lat: 18.7, count: 2 },
+  { iso: "GHA", iso2: "GH", name: "Ghana", nameAr: "غانا", flag: "🇬🇭", lng: -1.0, lat: 7.9, count: 2 },
+  { iso: "ITA", iso2: "IT", name: "Italy", nameAr: "إيطاليا", flag: "🇮🇹", lng: 12.6, lat: 41.9, count: 2 },
+  { iso: "NOR", iso2: "NO", name: "Norway", nameAr: "النرويج", flag: "🇳🇴", lng: 8.5, lat: 60.5, count: 2 },
+  { iso: "PRT", iso2: "PT", name: "Portugal", nameAr: "البرتغال", flag: "🇵🇹", lng: -8.2, lat: 39.4, count: 2 },
+  { iso: "ZAF", iso2: "ZA", name: "South Africa", nameAr: "جنوب أفريقيا", flag: "🇿🇦", lng: 22.9, lat: -30.6, count: 2 },
+  { iso: "TZA", iso2: "TZ", name: "Tanzania", nameAr: "تنزانيا", flag: "🇹🇿", lng: 34.9, lat: -6.4, count: 1 },
+  { iso: "TUN", iso2: "TN", name: "Tunisia", nameAr: "تونس", flag: "🇹🇳", lng: 9.5, lat: 33.9, count: 1 },
+  { iso: "TUR", iso2: "TR", name: "Turkey", nameAr: "تركيا", flag: "🇹🇷", lng: 35.2, lat: 38.96, count: 1 },
+  { iso: "URY", iso2: "UY", name: "Uruguay", nameAr: "الأوروغواي", flag: "🇺🇾", lng: -55.8, lat: -32.5, count: 1 },
+  { iso: "ZMB", iso2: "ZM", name: "Zambia", nameAr: "زامبيا", flag: "🇿🇲", lng: 27.8, lat: -13.1, count: 1 },
+  { iso: "PRI", iso2: "PR", name: "Puerto Rico", nameAr: "بورتوريكو", flag: "🇵🇷", lng: -66.6, lat: 18.2, count: 1 },
+  { iso: "QAT", iso2: "QA", name: "Qatar", nameAr: "قطر", flag: "🇶🇦", lng: 51.2, lat: 25.4, count: 1 },
+  { iso: "RWA", iso2: "RW", name: "Rwanda", nameAr: "رواندا", flag: "🇷🇼", lng: 29.9, lat: -1.9, count: 1 },
+  { iso: "PAK", iso2: "PK", name: "Pakistan", nameAr: "باكستان", flag: "🇵🇰", lng: 69.3, lat: 30.4, count: 1 },
+  { iso: "PRY", iso2: "PY", name: "Paraguay", nameAr: "باراغواي", flag: "🇵🇾", lng: -58.4, lat: -23.4, count: 1 },
+  { iso: "POL", iso2: "PL", name: "Poland", nameAr: "بولندا", flag: "🇵🇱", lng: 19.1, lat: 51.9, count: 1 },
+  { iso: "KWT", iso2: "KW", name: "Kuwait", nameAr: "الكويت", flag: "🇰🇼", lng: 47.5, lat: 29.3, count: 1 },
+  { iso: "MWI", iso2: "MW", name: "Malawi", nameAr: "مالاوي", flag: "🇲🇼", lng: 34.3, lat: -13.3, count: 1 },
+  { iso: "MYS", iso2: "MY", name: "Malaysia", nameAr: "ماليزيا", flag: "🇲🇾", lng: 101.9, lat: 4.2, count: 1 },
+  { iso: "NIC", iso2: "NI", name: "Nicaragua", nameAr: "نيكاراغوا", flag: "🇳🇮", lng: -85.2, lat: 12.9, count: 1 },
+  { iso: "DZA", iso2: "DZ", name: "Algeria", nameAr: "الجزائر", flag: "🇩🇿", lng: 1.7, lat: 28.0, count: 1 },
+  { iso: "CRI", iso2: "CR", name: "Costa Rica", nameAr: "كوستاريكا", flag: "🇨🇷", lng: -83.8, lat: 9.7, count: 1 },
+  { iso: "CZE", iso2: "CZ", name: "Czech Republic", nameAr: "التشيك", flag: "🇨🇿", lng: 15.5, lat: 49.8, count: 1 },
+  { iso: "BOL", iso2: "BO", name: "Bolivia", nameAr: "بوليفيا", flag: "🇧🇴", lng: -63.6, lat: -16.3, count: 1 },
+  { iso: "BFA", iso2: "BF", name: "Burkina Faso", nameAr: "بوركينا فاسو", flag: "🇧🇫", lng: -1.6, lat: 12.2, count: 1 },
+  { iso: "AUS", iso2: "AU", name: "Australia", nameAr: "أستراليا", flag: "🇦🇺", lng: 133.8, lat: -25.3, count: 1 },
+  { iso: "AUT", iso2: "AT", name: "Austria", nameAr: "النمسا", flag: "🇦🇹", lng: 14.6, lat: 47.5, count: 1 },
+  { iso: "AZE", iso2: "AZ", name: "Azerbaijan", nameAr: "أذربيجان", flag: "🇦🇿", lng: 47.6, lat: 40.1, count: 1 },
+];
+
+const ABHA = { name: "Abha", nameAr: "أبها", lng: 42.5053, lat: 18.2164 };
+const TOTAL = COUNTRIES.reduce((s, c) => s + c.count, 0);
+
+// ═══ Tier helpers ═══
+function tierOf(c) {
+  if (c >= 100) return { id: 1, color: "#006C35", label: "100+" };
+  if (c >= 10)  return { id: 2, color: "#1A8A4E", label: "10–99" };
+  if (c >= 4)   return { id: 3, color: "#C9A961", label: "4–9" };
+  return { id: 4, color: "#9AA89F", label: "1–3" };
+}
+
+function haversineKm(lng1, lat1, lng2, lat2) {
+  const R = 6371;
+  const toRad = d => d * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLng/2)**2;
+  return Math.round(2 * R * Math.asin(Math.sqrt(a)));
+}
+
+// ═══ Equirectangular projection ═══
+const MAP_W = 960;
+const MAP_H = 480;
+const CENTER_LNG = 15;
+
+function project(lng, lat) {
+  let l = lng - CENTER_LNG;
+  if (l > 180) l -= 360;
+  if (l < -180) l += 360;
+  const x = ((l + 180) / 360) * MAP_W;
+  const y = MAP_H/2 - (lat / 90) * (MAP_H/2) * 0.92;
+  return [x, y];
+}
+
+const COUNTRY_BY_ISO = Object.fromEntries(COUNTRIES.map(c => [c.iso, c]));
+
+// ═══ Render world map ═══
+async function renderMap() {
+  const svg = document.getElementById('world-map');
+  const loading = document.getElementById('map-loading');
+
+  // Fetch world geometry (small, ~250KB)
+  let world;
+  try {
+    const sources = [
+      'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json',
+      'https://unpkg.com/world-atlas@2/countries-110m.json'
+    ];
+    let data = null;
+    for (const url of sources) {
+      try {
+        const r = await fetch(url);
+        if (r.ok) { data = await r.json(); break; }
+      } catch(e) {}
+    }
+    if (!data) throw new Error('no source');
+    world = data;
+  } catch (e) {
+    loading.textContent = 'تعذّر تحميل الخريطة · Unable to load map';
+    return;
+  }
+
+  // Load topojson client (CDN)
+  if (!window.topojson) {
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js';
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  const countries = topojson.feature(world, world.objects.countries);
+
+  // ISO numeric → ISO3 mapping for the countries we care about
+  const NUM_TO_ISO3 = {
+    "004":"AFG","008":"ALB","012":"DZA","020":"AND","024":"AGO","032":"ARG","036":"AUS","040":"AUT","044":"BHS",
+    "048":"BHR","050":"BGD","051":"ARM","052":"BRB","056":"BEL","060":"BMU","064":"BTN","068":"BOL","070":"BIH",
+    "072":"BWA","076":"BRA","084":"BLZ","090":"SLB","096":"BRN","100":"BGR","104":"MMR","108":"BDI","112":"BLR",
+    "116":"KHM","120":"CMR","124":"CAN","132":"CPV","140":"CAF","144":"LKA","148":"TCD","152":"CHL","156":"CHN",
+    "158":"TWN","170":"COL","174":"COM","178":"COG","180":"COD","188":"CRI","191":"HRV","192":"CUB","196":"CYP",
+    "203":"CZE","204":"BEN","208":"DNK","214":"DOM","218":"ECU","222":"SLV","226":"GNQ","231":"ETH","232":"ERI",
+    "233":"EST","242":"FJI","246":"FIN","250":"FRA","262":"DJI","266":"GAB","268":"GEO","270":"GMB","275":"PSE",
+    "276":"DEU","288":"GHA","300":"GRC","320":"GTM","324":"GIN","328":"GUY","332":"HTI","340":"HND","348":"HUN",
+    "352":"ISL","356":"IND","360":"IDN","364":"IRN","368":"IRQ","372":"IRL","376":"ISR","380":"ITA","384":"CIV",
+    "388":"JAM","392":"JPN","398":"KAZ","400":"JOR","404":"KEN","408":"PRK","410":"KOR","414":"KWT","417":"KGZ",
+    "418":"LAO","422":"LBN","426":"LSO","428":"LVA","430":"LBR","434":"LBY","440":"LTU","442":"LUX","450":"MDG",
+    "454":"MWI","458":"MYS","466":"MLI","478":"MRT","484":"MEX","496":"MNG","498":"MDA","499":"MNE","504":"MAR",
+    "508":"MOZ","512":"OMN","516":"NAM","524":"NPL","528":"NLD","540":"NCL","554":"NZL","558":"NIC","562":"NER",
+    "566":"NGA","578":"NOR","586":"PAK","591":"PAN","598":"PNG","600":"PRY","604":"PER","608":"PHL","616":"POL",
+    "620":"PRT","624":"GNB","626":"TLS","630":"PRI","634":"QAT","642":"ROU","643":"RUS","646":"RWA","662":"LCA",
+    "682":"SAU","686":"SEN","688":"SRB","694":"SLE","702":"SGP","703":"SVK","704":"VNM","705":"SVN","706":"SOM",
+    "710":"ZAF","716":"ZWE","724":"ESP","728":"SSD","729":"SDN","740":"SUR","748":"SWZ","752":"SWE","756":"CHE",
+    "760":"SYR","762":"TJK","764":"THA","768":"TGO","776":"TON","780":"TTO","784":"ARE","788":"TUN","792":"TUR",
+    "795":"TKM","800":"UGA","804":"UKR","807":"MKD","818":"EGY","826":"GBR","834":"TZA","840":"USA","854":"BFA",
+    "858":"URY","860":"UZB","862":"VEN","882":"WSM","887":"YEM","894":"ZMB"
+  };
+
+  const ns = "http://www.w3.org/2000/svg";
+  svg.setAttribute('viewBox', `0 0 ${MAP_W} ${MAP_H}`);
+  svg.innerHTML = '';
+
+  // ═══ Defs ═══
+  const defs = document.createElementNS(ns, 'defs');
+
+  // Subtle paper gradient
+  const grad = document.createElementNS(ns, 'linearGradient');
+  grad.setAttribute('id', 'paper-grad');
+  grad.setAttribute('x1', '0'); grad.setAttribute('y1', '0');
+  grad.setAttribute('x2', '0'); grad.setAttribute('y2', '1');
+  grad.innerHTML = `
+    <stop offset="0%" stop-color="#FBFCFB"/>
+    <stop offset="100%" stop-color="#F4FAF6"/>
+  `;
+  defs.appendChild(grad);
+
+  // Arrow marker
+  const marker = document.createElementNS(ns, 'marker');
+  marker.setAttribute('id', 'arrowhead');
+  marker.setAttribute('viewBox', '0 0 10 10');
+  marker.setAttribute('refX', '7'); marker.setAttribute('refY', '5');
+  marker.setAttribute('markerWidth', '5'); marker.setAttribute('markerHeight', '5');
+  marker.setAttribute('orient', 'auto-start-reverse');
+  const arrowPath = document.createElementNS(ns, 'path');
+  arrowPath.setAttribute('d', 'M 0 0 L 10 5 L 0 10 z');
+  arrowPath.setAttribute('fill', '#006C35');
+  arrowPath.setAttribute('opacity', '0.7');
+  marker.appendChild(arrowPath);
+  defs.appendChild(marker);
+
+  // Glow filter
+  const filter = document.createElementNS(ns, 'filter');
+  filter.setAttribute('id', 'soft-glow');
+  filter.setAttribute('x', '-50%'); filter.setAttribute('y', '-50%');
+  filter.setAttribute('width', '200%'); filter.setAttribute('height', '200%');
+  filter.innerHTML = `
+    <feGaussianBlur stdDeviation="2" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  `;
+  defs.appendChild(filter);
+
+  svg.appendChild(defs);
+
+  // Background
+  const bg = document.createElementNS(ns, 'rect');
+  bg.setAttribute('x','0'); bg.setAttribute('y','0');
+  bg.setAttribute('width', MAP_W); bg.setAttribute('height', MAP_H);
+  bg.setAttribute('fill', 'url(#paper-grad)');
+  svg.appendChild(bg);
+
+  // Graticule
+  const grid = document.createElementNS(ns, 'g');
+  grid.setAttribute('stroke', '#E8EFEA');
+  grid.setAttribute('stroke-width', '0.4');
+  grid.setAttribute('fill', 'none');
+  for (const lat of [-60,-30,0,30,60]) {
+    const [,y] = project(0, lat);
+    const ln = document.createElementNS(ns, 'line');
+    ln.setAttribute('x1', 0); ln.setAttribute('y1', y);
+    ln.setAttribute('x2', MAP_W); ln.setAttribute('y2', y);
+    if (lat !== 0) ln.setAttribute('stroke-dasharray', '2,4');
+    else { ln.setAttribute('stroke', '#D4E3D9'); ln.setAttribute('stroke-width', '0.6'); }
+    grid.appendChild(ln);
+  }
+  for (const lng of [-150,-120,-90,-60,-30,0,30,60,90,120,150]) {
+    const [x] = project(lng, 0);
+    const ln = document.createElementNS(ns, 'line');
+    ln.setAttribute('x1', x); ln.setAttribute('y1', 0);
+    ln.setAttribute('x2', x); ln.setAttribute('y2', MAP_H);
+    ln.setAttribute('stroke-dasharray', '2,4');
+    grid.appendChild(ln);
+  }
+  svg.appendChild(grid);
+
+  // ═══ Draw country paths ═══
+  const countriesGroup = document.createElementNS(ns, 'g');
+  countriesGroup.setAttribute('class', 'countries-group');
+
+  // Custom path generator for our equirectangular projection
+  function geoPathString(geometry) {
+    function ringToPath(ring) {
+      let s = '';
+      for (let i = 0; i < ring.length; i++) {
+        const [lng, lat] = ring[i];
+        let l = lng - CENTER_LNG;
+        if (l > 180) l -= 360;
+        if (l < -180) l += 360;
+        const x = ((l + 180) / 360) * MAP_W;
+        const y = MAP_H/2 - (lat / 90) * (MAP_H/2) * 0.92;
+        s += (i === 0 ? 'M' : 'L') + x.toFixed(2) + ',' + y.toFixed(2);
+      }
+      return s + 'Z';
+    }
+    function processCoords(coords, type) {
+      if (type === 'Polygon') {
+        return coords.map(ringToPath).join('');
+      } else if (type === 'MultiPolygon') {
+        return coords.map(poly => poly.map(ringToPath).join('')).join('');
+      }
+      return '';
+    }
+    return processCoords(geometry.coordinates, geometry.type);
+  }
+
+  for (const feat of countries.features) {
+    const numId = String(feat.id).padStart(3, '0');
+    const iso3 = NUM_TO_ISO3[numId];
+    const data = COUNTRY_BY_ISO[iso3];
+
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', geoPathString(feat.geometry));
+    path.setAttribute('class', 'country-path' + (data ? ' has-shipment tier-' + tierOf(data.count).id : ''));
+    path.dataset.iso = iso3 || '';
+    countriesGroup.appendChild(path);
+  }
+  svg.appendChild(countriesGroup);
+
+  // ═══ Arcs from Abha to top destinations ═══
+  const [abhaX, abhaY] = project(ABHA.lng, ABHA.lat);
+  const sorted = [...COUNTRIES].sort((a,b) => b.count - a.count);
+  const top15 = sorted.slice(0, 15);
+
+  const arcsGroup = document.createElementNS(ns, 'g');
+  arcsGroup.setAttribute('class', 'arcs-group');
+  top15.forEach((c, i) => {
+    const [dx, dy] = project(c.lng, c.lat);
+    const dist = Math.sqrt((dx-abhaX)**2 + (dy-abhaY)**2);
+    const mx = (abhaX + dx) / 2;
+    const my = (abhaY + dy) / 2;
+    const lift = Math.min(160, dist * 0.32);
+    const cx = mx, cy = my - lift;
+
+    const arc = document.createElementNS(ns, 'path');
+    arc.setAttribute('d', `M ${abhaX},${abhaY} Q ${cx},${cy} ${dx},${dy}`);
+    arc.setAttribute('class', 'arc');
+    arc.setAttribute('stroke', tierOf(c.count).color);
+    arc.setAttribute('stroke-width', i < 3 ? 1.6 : i < 8 ? 1.2 : 0.9);
+    arc.setAttribute('opacity', i < 3 ? 0.7 : i < 8 ? 0.55 : 0.4);
+    arc.style.animationDelay = (1.0 + i * 0.08) + 's';
+    arcsGroup.appendChild(arc);
+  });
+  svg.appendChild(arcsGroup);
+
+  // ═══ Bubbles ═══
+  const bubblesGroup = document.createElementNS(ns, 'g');
+  bubblesGroup.setAttribute('class', 'bubbles-group');
+
+  COUNTRIES.forEach((c, i) => {
+    const [x, y] = project(c.lng, c.lat);
+    const t = tierOf(c.count);
+    const r = Math.max(2.8, Math.sqrt(c.count) * 2.6);
+
+    const g = document.createElementNS(ns, 'g');
+    g.setAttribute('class', 'bubble');
+    g.dataset.iso = c.iso;
+
+    // Outer halo
+    const halo = document.createElementNS(ns, 'circle');
+    halo.setAttribute('cx', x); halo.setAttribute('cy', y);
+    halo.setAttribute('r', r + 3);
+    halo.setAttribute('fill', t.color);
+    halo.setAttribute('opacity', '0.12');
+    g.appendChild(halo);
+
+    // Main bubble
+    const main = document.createElementNS(ns, 'circle');
+    main.setAttribute('cx', x); main.setAttribute('cy', y);
+    main.setAttribute('r', r);
+    main.setAttribute('fill', t.color);
+    main.setAttribute('fill-opacity', '0.7');
+    main.setAttribute('stroke', t.color);
+    main.setAttribute('stroke-width', '1.2');
+    main.setAttribute('filter', 'url(#soft-glow)');
+    g.appendChild(main);
+
+    // Center dot (white)
+    const center = document.createElementNS(ns, 'circle');
+    center.setAttribute('cx', x); center.setAttribute('cy', y);
+    center.setAttribute('r', Math.max(0.8, r * 0.25));
+    center.setAttribute('fill', 'white');
+    g.appendChild(center);
+
+    // Label for top-tier countries
+    if (c.count >= 10) {
+      const label = document.createElementNS(ns, 'text');
+      label.setAttribute('x', x + r + 4);
+      label.setAttribute('y', y + 3);
+      label.setAttribute('class', 'bubble-label');
+      label.innerHTML = `${c.name} <tspan class="num">${c.count}</tspan>`;
+      g.appendChild(label);
+    }
+
+    // Hover events
+    g.addEventListener('mouseenter', () => showTooltip(c, x, y));
+    g.addEventListener('mouseleave', hideTooltip);
+    g.addEventListener('touchstart', (e) => { e.preventDefault(); showTooltip(c, x, y); }, { passive: false });
+
+    bubblesGroup.appendChild(g);
+  });
+  svg.appendChild(bubblesGroup);
+
+  // ═══ Origin marker ═══
+  const origin = document.createElementNS(ns, 'g');
+
+  for (let i = 0; i < 3; i++) {
+    const ring = document.createElementNS(ns, 'circle');
+    ring.setAttribute('cx', abhaX); ring.setAttribute('cy', abhaY);
+    ring.setAttribute('r', '4');
+    ring.setAttribute('class', 'origin-pulse');
+    origin.appendChild(ring);
+  }
+
+  // Crosshair
+  ['h-l','h-r','v-t','v-b'].forEach(k => {
+    const ln = document.createElementNS(ns, 'line');
+    ln.setAttribute('stroke', '#006C35');
+    ln.setAttribute('stroke-width', '1');
+    ln.setAttribute('opacity', '0.8');
+    if (k === 'h-l') { ln.setAttribute('x1', abhaX - 14); ln.setAttribute('y1', abhaY); ln.setAttribute('x2', abhaX - 8); ln.setAttribute('y2', abhaY); }
+    if (k === 'h-r') { ln.setAttribute('x1', abhaX + 8);  ln.setAttribute('y1', abhaY); ln.setAttribute('x2', abhaX + 14); ln.setAttribute('y2', abhaY); }
+    if (k === 'v-t') { ln.setAttribute('x1', abhaX); ln.setAttribute('y1', abhaY - 14); ln.setAttribute('x2', abhaX); ln.setAttribute('y2', abhaY - 8); }
+    if (k === 'v-b') { ln.setAttribute('x1', abhaX); ln.setAttribute('y1', abhaY + 8);  ln.setAttribute('x2', abhaX); ln.setAttribute('y2', abhaY + 14); }
+    origin.appendChild(ln);
+  });
+
+  // Outer halo
+  const oHalo = document.createElementNS(ns, 'circle');
+  oHalo.setAttribute('cx', abhaX); oHalo.setAttribute('cy', abhaY);
+  oHalo.setAttribute('r', '7');
+  oHalo.setAttribute('fill', '#006C35');
+  oHalo.setAttribute('opacity', '0.18');
+  oHalo.setAttribute('filter', 'url(#soft-glow)');
+  origin.appendChild(oHalo);
+
+  // Solid center
+  const oCore = document.createElementNS(ns, 'circle');
+  oCore.setAttribute('cx', abhaX); oCore.setAttribute('cy', abhaY);
+  oCore.setAttribute('r', '4');
+  oCore.setAttribute('fill', '#006C35');
+  origin.appendChild(oCore);
+
+  const oCenter = document.createElementNS(ns, 'circle');
+  oCenter.setAttribute('cx', abhaX); oCenter.setAttribute('cy', abhaY);
+  oCenter.setAttribute('r', '1.5');
+  oCenter.setAttribute('fill', 'white');
+  origin.appendChild(oCenter);
+
+  // Label
+  const labelG = document.createElementNS(ns, 'g');
+  labelG.setAttribute('transform', `translate(${abhaX + 14}, ${abhaY - 9})`);
+  const labelBg = document.createElementNS(ns, 'rect');
+  labelBg.setAttribute('x', '-3'); labelBg.setAttribute('y', '-9');
+  labelBg.setAttribute('width', '60'); labelBg.setAttribute('height', '14');
+  labelBg.setAttribute('rx', '2');
+  labelBg.setAttribute('fill', 'white');
+  labelBg.setAttribute('stroke', '#006C35');
+  labelBg.setAttribute('stroke-width', '0.8');
+  labelG.appendChild(labelBg);
+  const labelText = document.createElementNS(ns, 'text');
+  labelText.setAttribute('x', '0'); labelText.setAttribute('y', '1');
+  labelText.setAttribute('font-size', '9');
+  labelText.setAttribute('font-family', 'JetBrains Mono, monospace');
+  labelText.setAttribute('font-weight', '700');
+  labelText.setAttribute('fill', '#006C35');
+  labelText.setAttribute('letter-spacing', '0.08em');
+  labelText.textContent = 'ABHA · أبها';
+  labelG.appendChild(labelText);
+  origin.appendChild(labelG);
+
+  svg.appendChild(origin);
+
+  loading.style.display = 'none';
+  svg.style.display = 'block';
+}
+
+// ═══ Tooltip ═══
+const tooltipEl = document.getElementById('tooltip');
+function showTooltip(c, mapX, mapY) {
+  const t = tierOf(c.count);
+  const pct = (c.count / TOTAL * 100).toFixed(1);
+  const dist = haversineKm(ABHA.lng, ABHA.lat, c.lng, c.lat);
+  const rank = [...COUNTRIES].sort((a,b)=>b.count-a.count).findIndex(x=>x.iso===c.iso) + 1;
+
+  tooltipEl.innerHTML = `
+    <div class="tooltip-flag-row">
+      <span class="tooltip-flag">${c.flag}</span>
+      <div>
+        <div class="tooltip-name">${c.name}</div>
+        <div class="tooltip-name-ar">${c.nameAr}</div>
+      </div>
+    </div>
+    <div class="tooltip-value">${c.count}</div>
+    <div class="tooltip-sub">shipments · ${pct}% of total</div>
+    <div class="tooltip-meta">
+      <span>Rank <span class="v">#${rank}</span></span>
+      <span><span class="v">${dist.toLocaleString('en-US')}</span> km</span>
+    </div>
+  `;
+
+  // Position tooltip relative to map container
+  const mapContainer = document.querySelector('.map-frame');
+  const svgEl = document.getElementById('world-map');
+  const rect = svgEl.getBoundingClientRect();
+  const containerRect = mapContainer.getBoundingClientRect();
+  const scaleX = rect.width / MAP_W;
+  const scaleY = rect.height / MAP_H;
+
+  let px = mapX * scaleX + (rect.left - containerRect.left) + 12;
+  let py = mapY * scaleY + (rect.top - containerRect.top) - 50;
+
+  // Keep within bounds
+  const tw = 220;
+  if (px + tw > containerRect.width) px = mapX * scaleX + (rect.left - containerRect.left) - tw - 12;
+  if (py < 8) py = 8;
+
+  tooltipEl.style.left = px + 'px';
+  tooltipEl.style.top = py + 'px';
+  tooltipEl.classList.add('visible');
+
+  // Highlight country path
+  document.querySelectorAll('.country-path').forEach(p => p.classList.remove('active'));
+  const path = document.querySelector(`.country-path[data-iso="${c.iso}"]`);
+  if (path) path.classList.add('active');
+}
+function hideTooltip() {
+  tooltipEl.classList.remove('visible');
+  document.querySelectorAll('.country-path').forEach(p => p.classList.remove('active'));
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.bubble') && !e.target.closest('.country-path')) hideTooltip();
+});
+
+// ═══ Counters animation ═══
+function animateCount(el, target, duration = 1800, delay = 200) {
+  setTimeout(() => {
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }, delay);
+}
+
+// ═══ Render ranked list ═══
+function renderRankedList() {
+  const container = document.getElementById('ranked-list');
+  const top15 = [...COUNTRIES].sort((a,b)=>b.count-a.count).slice(0, 15);
+  const max = top15[0].count;
+
+  container.innerHTML = top15.map((c, i) => {
+    const t = tierOf(c.count);
+    const w = (c.count / max * 100).toFixed(1);
+    return `
+      <div class="ranked-row tier-${t.id}" data-iso="${c.iso}">
+        <span class="ranked-rank">#${i + 1}</span>
+        <span class="ranked-flag">${c.flag}</span>
+        <div class="ranked-body">
+          <div class="ranked-name">${c.name}</div>
+          <div class="ranked-bar-track">
+            <div class="ranked-bar-fill" style="--w:${w}%; transform: scaleX(${w/100});"></div>
+          </div>
+        </div>
+        <span class="ranked-value">${c.count}</span>
+      </div>
+    `;
+  }).join('');
+
+  // Hover sync
+  container.querySelectorAll('.ranked-row').forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      row.classList.add('active');
+      const iso = row.dataset.iso;
+      const c = COUNTRIES.find(x => x.iso === iso);
+      if (c) {
+        const [x, y] = project(c.lng, c.lat);
+        showTooltip(c, x, y);
+      }
+    });
+    row.addEventListener('mouseleave', () => {
+      row.classList.remove('active');
+      hideTooltip();
+    });
+  });
+}
+
+// ═══ Render tier breakdown ═══
+function renderTiers() {
+  const buckets = { 1: [], 2: [], 3: [], 4: [] };
+  COUNTRIES.forEach(c => buckets[tierOf(c.count).id].push(c));
+
+  const tiers = [1,2,3,4].map(id => {
+    const items = buckets[id];
+    const ship = items.reduce((s,c) => s+c.count, 0);
+    const colors = { 1:'#006C35', 2:'#1A8A4E', 3:'#C9A961', 4:'#9AA89F' };
+    const ranges = { 1:'100+', 2:'10–99', 3:'4–9', 4:'1–3' };
+    return { id, color: colors[id], countries: items.length, ship, pct: ship/TOTAL, range: ranges[id] };
+  });
+
+  const stack = document.getElementById('tier-stack');
+  stack.innerHTML = tiers.map(t =>
+    `<div class="tier-stack-seg" style="width:${(t.pct*100).toFixed(2)}%">${Math.round(t.pct*100)}%</div>`
+  ).join('');
+
+  const rows = document.getElementById('tier-rows');
+  rows.innerHTML = tiers.map(t => `
+    <div class="tier-row">
+      <span class="tier-swatch" style="background:${t.color}"></span>
+      <span class="tier-label">Tier ${t.id}</span>
+      <span class="tier-range">${t.range} shipments</span>
+      <span class="tier-count">${t.countries}</span>
+      <span class="tier-ship">${t.ship} sh.</span>
+    </div>
+  `).join('');
+}
+
+// ═══ Reveal on scroll ═══
+function setupReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        // Animate counter
+        const valueEl = entry.target.querySelector('[data-target]');
+        if (valueEl && !valueEl.dataset.animated) {
+          valueEl.dataset.animated = '1';
+          animateCount(valueEl, +valueEl.dataset.target);
+        }
+        // Mark inner rows as in-view
+        entry.target.querySelectorAll('.ranked-row').forEach((r, i) => {
+          setTimeout(() => r.classList.add('in-view'), i * 40);
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal, .stat, .panel').forEach(el => observer.observe(el));
+}
+
+// ═══ Init ═══
+window.addEventListener('DOMContentLoaded', () => {
+  renderRankedList();
+  renderTiers();
+  setupReveal();
+  renderMap();
+});
+</script>
+
+</body>
+</html>
